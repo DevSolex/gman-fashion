@@ -8,8 +8,6 @@ yarn-error.log*
 dist/
 build/
 
-# Tailwind CSS
-src/output.css
 
 # Environment variables
 .env
