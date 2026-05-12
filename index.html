@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gman Fashion - Premium Tailoring Services | Bokkos, Plateau State</title>
+    <meta name="description" content="Gman Fashion offers professional tailoring services in Bokkos, Plateau State, Nigeria. Custom suits, traditional attire, and modern fashion designs.">
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .gradient-animate {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .parallax {
+            transition: transform 0.5s ease-out;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full bg-white shadow-md z-50 backdrop-blur-lg bg-opacity-90">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">G</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gradient animate-pulse">Gman Fashion</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#gallery" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Gallery</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Services</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                <a href="#gallery" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Gallery</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80" alt="African Tailoring Workshop" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-900/80 to-blue-900/80"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 animate-slideInLeft">
+                    <h2 class="text-5xl md:text-6xl font-bold text-white leading-tight">
+                        Premium <span class="text-gradient">Tailoring</span> Services
+                    </h2>
+                    <p class="text-xl text-white leading-relaxed opacity-90">
+                        Crafting bespoke garments with precision and style. From traditional Nigerian attire to modern fashion, we bring your vision to life with exceptional craftsmanship.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-white text-purple-600 rounded-lg font-semibold hover:shadow-xl transition-all hover-scale">
+                            Get Started
+                        </a>
+                        <a href="#services" class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-all">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+                <div class="relative animate-slideInRight">
+                    <div class="w-full h-96 bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528509774942-11595c03c378?w=600&q=80" alt="Nigerian Tailor at Work" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/50 to-transparent flex items-end justify-center pb-8">
+                            <p class="text-white font-medium text-lg">Expert Tailoring</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We offer comprehensive tailoring services to meet all your fashion needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover-lift scroll-reveal">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Custom Tailored Suit" class="w-full h-full object-cover hover-scale">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Custom Suits</h3>
+                        <p class="text-gray-600 mb-6">
+                            Professionally tailored suits for business, weddings, and special occasions. Perfect fit guaranteed.
+                        </p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                Business suits
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                Wedding suits
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                Evening wear
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover-lift scroll-reveal" style="animation-delay: 0.1s">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590736969955-71cc8490129a?w=400&q=80" alt="Traditional Nigerian Attire" class="w-full h-full object-cover hover-scale">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Traditional Attire</h3>
+                        <p class="text-gray-600 mb-6">
+                            Authentic Nigerian traditional wear including agbada, kaftan, and cultural outfits.
+                        </p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-600 rounded-full mr-3"></span>
+                                Agbada & kaftan
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-600 rounded-full mr-3"></span>
+                                Traditional caps
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-600 rounded-full mr-3"></span>
+                                Cultural outfits
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover-lift scroll-reveal" style="animation-delay: 0.2s">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" alt="Clothing Alterations Service" class="w-full h-full object-cover hover-scale">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Alterations</h3>
+                        <p class="text-gray-600 mb-6">
+                            Professional alterations and repairs to ensure your clothes fit perfectly.
+                        </p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-600 rounded-full mr-3"></span>
+                                Size adjustments
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-600 rounded-full mr-3"></span>
+                                Repairs & mending
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-600 rounded-full mr-3"></span>
+                                Style modifications
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">About Gman Fashion</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Located in the heart of Bokkos, Plateau State, Gman Fashion has been serving the community with exceptional tailoring services for years. Our commitment to quality craftsmanship and customer satisfaction has made us a trusted name in bespoke fashion.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Our team of skilled tailors combines traditional techniques with modern fashion trends to create garments that are both timeless and contemporary. Whether you need a custom suit for a special occasion or traditional attire for cultural events, we deliver excellence in every stitch.
+                    </p>
+                    <div class="rounded-2xl overflow-hidden mt-8">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Local Tailoring Shop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="counter" data-target="10">0</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="counter" data-target="1000">0</div>
+                            <div class="text-gray-600">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528509774942-11595c03c378?w=500&q=80" alt="Traditional Sewing Work" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Quality Materials</h3>
+                                    <p class="text-gray-600">We use only the finest fabrics and materials to ensure durability and comfort.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Timely Delivery</h3>
+                                    <p class="text-gray-600">We respect your time and deliver all orders within the agreed timeframe.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Customer Satisfaction</h3>
+                                    <p class="text-gray-600">Your satisfaction is our priority. We work closely with you to achieve your desired look.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Our Work</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Browse through our portfolio of custom-tailored garments
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="gallery-item scroll-reveal">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Professional Tailoring Work" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Custom Suit</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" style="animation-delay: 0.1s">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1617019114583-affb34d1baca?w=400&q=80" alt="African Fashion Design" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Traditional Attire</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" style="animation-delay: 0.2s">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519378058457-d490c8c30f0e?w=400&q=80" alt="Traditional Wedding Attire" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Wedding Outfit</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" style="animation-delay: 0.3s">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1618658179638-8cd8f89b5a8e?w=400&q=80" alt="Modern Kaftan Style" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Kaftan Design</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" style="animation-delay: 0.4s">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Business Professional Wear" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Business Wear</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" style="animation-delay: 0.5s">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1590736969955-71cc8490129a?w=400&q=80" alt="Cultural African Fashion" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <p class="text-white text-lg font-semibold">Cultural Wear</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Gallery Image">
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Visit our shop in Bokkos or send us a design inquiry via WhatsApp
+                </p>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="mb-12">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <h3 class="text-xl font-semibold">Find Us in Bokkos, Plateau State</h3>
+                        </div>
+                    </div>
+                    <div class="relative h-96 md:h-[500px]">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.123456789!2d8.856789!3d9.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcawMDA4MDc4fDI5LjE!5e0!3m2!1sen!2sng!4v1234567890"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full h-full">
+                        </iframe>
+                        <div class="absolute top-4 right-4 bg-white rounded-lg shadow-lg p-3">
+                            <button onclick="window.open('https://maps.google.com/?q=Bokkos,+Plateau+State,+Nigeria', '_blank')" class="flex items-center space-x-2 text-blue-600 hover:text-blue-700 font-medium">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                                <span>Get Directions</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-xl p-6 shadow-md hover-lift">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Location</h3>
+                    <p class="text-gray-600">Bokkos Main Market Area</p>
+                    <p class="text-gray-600">Bokkos, Plateau State</p>
+                    <p class="text-gray-600">Nigeria</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-md hover-lift">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Phone/WhatsApp</h3>
+                    <p class="text-gray-600">+234 80X XXX XXXX</p>
+                    <p class="text-gray-600">+234 90X XXX XXXX</p>
+                    <button onclick="window.open('tel:+23480XXXXXXX')" class="mt-2 text-blue-600 hover:text-blue-700 font-medium text-sm">Call Now</button>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-md hover-lift">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Business Hours</h3>
+                    <div class="space-y-1 text-gray-600">
+                        <p class="flex justify-between"><span>Mon - Fri:</span><span class="font-medium">8AM - 6PM</span></p>
+                        <p class="flex justify-between"><span>Saturday:</span><span class="font-medium">9AM - 4PM</span></p>
+                        <p class="flex justify-between"><span>Sunday:</span><span class="font-medium">Closed</span></p>
+                    </div>
+                </div>
+            </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">Send Your Design Inquiry</h3>
+                    <form id="inquiryForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Name *</label>
+                            <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                            <input type="tel" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your WhatsApp number">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Service Type</label>
+                            <select name="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select a service</option>
+                                <option value="custom-suit">Custom Suit</option>
+                                <option value="traditional-attire">Traditional Attire</option>
+                                <option value="alterations">Alterations</option>
+                                <option value="wedding-outfit">Wedding Outfit</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Design Reference (Optional)</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 transition-colors cursor-pointer" id="uploadArea">
+                                <input type="file" id="fileInput" accept="image/*" class="hidden" multiple>
+                                <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                                <p class="text-gray-600 mb-2">Click to upload design images</p>
+                                <p class="text-sm text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                                <div id="fileList" class="mt-4 space-y-2"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Message *</label>
+                            <textarea name="message" required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Describe your design ideas, measurements, occasion, and any special requirements..."></textarea>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="whatsapp" name="whatsapp" checked class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="whatsapp" class="text-gray-700">Send inquiry via WhatsApp</label>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg font-semibold hover:shadow-lg transition-shadow flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.05-.521-.099-.149-.446-1.077-.612-1.471-.166-.395-.331-.342-.446-.342-.114 0-.247-.017-.38-.017-.133 0-.349.05-.532.247-.182.197-.697.678-.697 1.653s.716 1.912.816 2.048c.099.136 1.414 2.151 3.422 3.012.478.207.852.331 1.143.425.479.149.916.128 1.262.078.385-.055 1.183-.482 1.351-.948.168-.467.168-.866.119-1.014-.05-.149-.174-.223-.372-.372z M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2z"/>
+                            </svg>
+                            <span>Send via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">G</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Gman Fashion</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Premium tailoring services in Bokkos, Plateau State. Crafting elegance with precision.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Custom Suits</li>
+                        <li>Traditional Attire</li>
+                        <li>Alterations</li>
+                        <li>Wedding Outfits</li>
+                        <li>Business Wear</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Bokkos, Plateau State</li>
+                        <li>Nigeria</li>
+                        <li>+234 XXX XXX XXXX</li>
+                        <li>info@gmanfashion.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Gman Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
