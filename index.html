@@ -258,6 +258,13 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .active-tab {
+            background-color: #2563eb;
+            color: #fff !important;
+        }
+        .gallery-item.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body class="font-sans text-gray-900">
@@ -335,7 +342,7 @@
                 </div>
                 <div class="relative animate-slideInRight">
                     <div class="w-full h-96 bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1528509774942-11595c03c378?w=600&q=80" alt="Nigerian Tailor at Work" class="w-full h-full object-cover">
+                        <img src="./images/hero/Screenshot from 2026-05-14 12-41-32.png" alt="Nigerian Tailor at Work" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-purple-900/50 to-transparent flex items-end justify-center pb-8">
                             <p class="text-white font-medium text-lg">Expert Tailoring</p>
                         </div>
@@ -358,7 +365,7 @@
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover-lift scroll-reveal">
                     <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Custom Tailored Suit" class="w-full h-full object-cover hover-scale">
+                        <img src="./images/services/custon-suit.png" alt="Custom Tailored Suit" class="w-full h-full object-cover hover-scale">
                     </div>
                     <div class="p-8">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-4">Custom Suits</h3>
@@ -384,7 +391,7 @@
                 
                 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover-lift scroll-reveal" style="animation-delay: 0.1s">
                     <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1590736969955-71cc8490129a?w=400&q=80" alt="Traditional Nigerian Attire" class="w-full h-full object-cover hover-scale">
+                        <img src="./images/services/traditional-atire.png" alt="Traditional Nigerian Attire" class="w-full h-full object-cover hover-scale">
                     </div>
                     <div class="p-8">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-4">Traditional Attire</h3>
@@ -450,7 +457,7 @@
                         Our team of skilled tailors combines traditional techniques with modern fashion trends to create garments that are both timeless and contemporary. Whether you need a custom suit for a special occasion or traditional attire for cultural events, we deliver excellence in every stitch.
                     </p>
                     <div class="rounded-2xl overflow-hidden mt-8">
-                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Local Tailoring Shop" class="w-full h-full object-cover">
+                        <img src="./images/about/Screenshot from 2026-05-14 12-44-57.png" alt="Local Tailoring Shop" class="w-full h-full object-cover">
                     </div>
                     <div class="grid grid-cols-2 gap-6">
                         <div class="text-center">
@@ -465,7 +472,7 @@
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
                     <div class="h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1528509774942-11595c03c378?w=500&q=80" alt="Traditional Sewing Work" class="w-full h-full object-cover">
+                        <img src="./images/about/Screenshot from 2026-05-14 12-41-32.png" alt="Traditional Sewing Work" class="w-full h-full object-cover">
                     </div>
                     <div class="p-8">
                         <div class="space-y-4">
@@ -512,60 +519,135 @@
     <!-- Gallery Section -->
     <section id="gallery" class="py-20 bg-white">
         <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
+            <div class="text-center mb-10">
                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Our Work</h2>
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto">
                     Browse through our portfolio of custom-tailored garments
                 </p>
             </div>
-            
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="gallery-item scroll-reveal">
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="filterGallery('all')" class="gallery-tab active-tab px-6 py-2 rounded-full font-semibold border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all" data-cat="all">All</button>
+                <button onclick="filterGallery('suits')" class="gallery-tab px-6 py-2 rounded-full font-semibold border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all" data-cat="suits">Custom Suits</button>
+                <button onclick="filterGallery('traditional')" class="gallery-tab px-6 py-2 rounded-full font-semibold border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all" data-cat="traditional">Traditional Attire</button>
+                <button onclick="filterGallery('alterations')" class="gallery-tab px-6 py-2 rounded-full font-semibold border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all" data-cat="alterations">Alterations</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6" id="galleryGrid">
+                <!-- Custom Suits -->
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Professional Tailoring Work" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Custom Suit</p>
-                        </div>
+                        <img src="./images/services/custon-suit.png" alt="Custom Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Custom Suit</p></div>
                     </div>
                 </div>
-                <div class="gallery-item scroll-reveal" style="animation-delay: 0.1s">
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1617019114583-affb34d1baca?w=400&q=80" alt="African Fashion Design" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Traditional Attire</p>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Business Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Business Suit</p></div>
                     </div>
                 </div>
-                <div class="gallery-item scroll-reveal" style="animation-delay: 0.2s">
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1519378058457-d490c8c30f0e?w=400&q=80" alt="Traditional Wedding Attire" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Wedding Outfit</p>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80" alt="Wedding Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Wedding Suit</p></div>
                     </div>
                 </div>
-                <div class="gallery-item scroll-reveal" style="animation-delay: 0.3s">
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1618658179638-8cd8f89b5a8e?w=400&q=80" alt="Modern Kaftan Style" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Kaftan Design</p>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600&q=80" alt="Slim Fit Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Slim Fit Suit</p></div>
                     </div>
                 </div>
-                <div class="gallery-item scroll-reveal" style="animation-delay: 0.4s">
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Business Professional Wear" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Business Wear</p>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1555069519-127aadecd35f?w=600&q=80" alt="Three-Piece Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Three-Piece Suit</p></div>
                     </div>
                 </div>
-                <div class="gallery-item scroll-reveal" style="animation-delay: 0.5s">
+                <div class="gallery-item scroll-reveal" data-category="suits">
                     <div class="w-full h-64 rounded-xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1590736969955-71cc8490129a?w=400&q=80" alt="Cultural African Fashion" class="w-full h-full object-cover">
-                        <div class="gallery-overlay">
-                            <p class="text-white text-lg font-semibold">Cultural Wear</p>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4e5b?w=600&q=80" alt="Classic Suit" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Classic Suit</p></div>
+                    </div>
+                </div>
+
+                <!-- Traditional Attire -->
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="./images/gallery/1824ce9af162508135c3a033dbb6f803.jpg" alt="Agbada" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Agbada</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="./images/services/traditional-atire.png" alt="Kaftan" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Kaftan</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1618658179638-8cd8f89b5a8e?w=600&q=80" alt="Babariga" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Babariga</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1590736969955-71cc8490129a?w=600&q=80" alt="Cultural Wear" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Cultural Wear</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?w=600&q=80" alt="Wedding Attire" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Wedding Attire</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="traditional">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1583394293214-0b3b3b3b3b3b?w=600&q=80"
+                             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80'"
+                             alt="Senator Style" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Senator Style</p></div>
+                    </div>
+                </div>
+
+                <!-- Alterations -->
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="Suit Alteration" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Suit Alteration</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Dress Repair" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Dress Repair</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80" alt="Hem & Resize" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Hem & Resize</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80" alt="Trouser Alteration" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Trouser Alteration</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Zipper Replacement" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Zipper Replacement</p></div>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-reveal" data-category="alterations">
+                    <div class="w-full h-64 rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&q=80" alt="Shirt Alteration" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"><p class="text-white text-lg font-semibold">Shirt Alteration</p></div>
                     </div>
                 </div>
             </div>
@@ -776,6 +858,16 @@
         </div>
     </footer>
 
+    <script>
+        function filterGallery(cat) {
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.classList.toggle('hidden', cat !== 'all' && item.dataset.category !== cat);
+            });
+            document.querySelectorAll('.gallery-tab').forEach(btn => {
+                btn.classList.toggle('active-tab', btn.dataset.cat === cat);
+            });
+        }
+    </script>
     <script src="js/script.js"></script>
 </body>
 </html>
