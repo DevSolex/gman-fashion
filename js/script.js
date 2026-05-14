@@ -261,7 +261,7 @@ if (inquiryForm) {
             whatsappMessage += `\n\n---\nSent from Gman Fashion Website`;
             
             // Create WhatsApp URL
-            const whatsappNumber = '2348030000000'; // Replace with actual WhatsApp number
+            const whatsappNumber = '2348064592261'; // Replace with actual WhatsApp number
             const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
             
             if (useWhatsapp) {
